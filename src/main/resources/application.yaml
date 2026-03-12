@@ -1,0 +1,31 @@
+server:
+  port: 8000
+
+air-save:
+  target-server-base: ""
+  admin-user: ""
+  admin-pass: ""
+
+firebase:
+  web-config-path: ""
+  vapid-key: ""
+
+browser:
+  headless: true
+  profile-dir: /data/pw-profile
+
+test-data:
+  user-id: ""
+  region-id: 99999
+
+monitoring:
+  datadog:
+    enabled: false
+    cluster-prefix: ajax.air.save.continuous-tests
+    host: localhost
+    port: 8125
+
+air-alarm:
+  sqs:
+    queue: ""
+    region: eu-west-3

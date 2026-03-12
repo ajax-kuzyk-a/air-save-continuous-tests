@@ -1,0 +1,24 @@
+services:
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./_pw-profile:/data
+      - ./src/main/resources/firebase-config.json:/config/firebase-config.json:ro
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+      - AIR_SAVE_TARGET_SERVER_BASE=http://host.docker.internal:8080
+      - FIREBASE_WEB_CONFIG_PATH=/config/firebase-config.json
+      - BROWSER_PROFILE_DIR=/data/pw-profile
+      - BROWSER_HEADLESS=false
+      - MONITORING_DATADOG_ENABLED=false
+      - AIR_ALARM_SQS_QUEUE=dev-test-air-save.fifo
+      - AIR_ALARM_SQS_ENDPOINT_OVERRIDE=http://host.docker.internal:4566
+      - AWS_ACCESS_KEY_ID=foo
+      - AWS_SECRET_ACCESS_KEY=foo
+      - DISPLAY=:99
+    shm_size: "1gb"
+    restart: unless-stopped #no
